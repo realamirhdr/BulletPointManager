@@ -1,0 +1,19 @@
+.bulletPoint
+{
+    display: flex;
+    flexDirection: column;
+    alignItems: flex-start;
+    justify-content: flex-start;
+    background-color: #142F65;
+    width: 80vw;
+    border: 1px solid black;
+    border-radius: 8px;
+    margin: 10px;
+}
+
+.statement
+{
+    list-style-type: initial;
+    text-align: initial;
+    padding: 10px 10px 10px 30px;
+}

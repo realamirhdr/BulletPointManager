@@ -1,0 +1,43 @@
+version: '3.4'
+
+services:
+  bulletpointmanager:
+    image: bullet-point-manager
+    build:
+      context: ./backend/
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development  
+      - ConnectionStrings__DefaultConnection=Host=postgres;Database=bulletpointdb;Username=postgres;Password=yourpassword
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=yourpassword
+      - POSTGRES_DB=bulletpointdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+
+    
+  frontend:
+      build:
+        context: ./frontend/bullet-point-manager
+        dockerfile: Dockerfile
+      ports:
+        - "5173:5173"
+      environment:
+        - VITE_API_URL=http://localhost:8081
+      depends_on:
+        - bulletpointmanager
+      command: npm run dev -- --host
+
+volumes:
+  postgres-data:
