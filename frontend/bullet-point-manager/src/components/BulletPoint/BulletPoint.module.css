@@ -3,7 +3,7 @@
     display: flex;
     flexDirection: column;
     alignItems: flex-start;
-    justify-content: flex-start;
+    justify-content: space-between;
     background-color: #142F65;
     width: 80vw;
     border: 1px solid black;
@@ -16,4 +16,8 @@
     list-style-type: initial;
     text-align: initial;
     padding: 10px 10px 10px 30px;
+}
+
+.deleteButton {
+    margin: 10px;
 }

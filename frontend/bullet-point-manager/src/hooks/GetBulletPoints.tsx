@@ -7,7 +7,7 @@ type BulletPoint = {
     statement: string;
 }
 
-export function useUsers(query: string) {
+export function getBulletPoints(query: string) {
     const [data, setData] = useState<BulletPoint[]>([]);
 
     useEffect(() => {

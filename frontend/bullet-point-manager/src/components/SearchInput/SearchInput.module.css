@@ -1,48 +1,19 @@
 .searchInput {
-    display: flex;
-    flex-direction: column;
-    alignItems: center;
-    justify-content: center;
-    gap: 16px;
-    background-color: #182C54;
     border-radius: 7px;
-    width: 99vw;
-    padding: 1px;
-    aspect-ratio: 10/2;
+    height: 100%;
 }
 
 .term {
-    flex-wrap: wrap;
-    width: 100%;
 }
 
 .query{
-    width: 80%;
     border: 1px solid;
     border-radius: 10px;
     text-align: center;
     color: black;
 }
 
-.pageInfo {
-    display: flex;
-    alignItems: center;
-    justify-content: center;
-    gap: 16px;
-}
-
-.pageField {
-    display: flex;
-    width: 10%;
-    border: 1px solid;
-    border-radius: 10px;
-    aspect-ratio: 3/1;
-    color: black;
-    text-align: center;
-}
-
-input
-{
-    background-color: white;
+input {
+    background-color: slategray;
 }
 

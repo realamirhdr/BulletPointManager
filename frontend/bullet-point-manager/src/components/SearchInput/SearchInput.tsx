@@ -12,11 +12,6 @@ export default function SearchInput({onQueryChange} : SearchInputProps) {
                            className={styles.query}
                            onChange={e => onQueryChange(e.target.value)}/>
                 </div>
-
-                {/*<div className={styles.pageInfo}>*/}
-                {/*    <input placeholder="Page number" type="text" className={styles.pageField}/>*/}
-                {/*    <input placeholder="Page size" type="text" className={styles.pageField}/>*/}
-                {/*</div>*/}
             </div>
 
         </>
