@@ -22,7 +22,7 @@ namespace BulletPointManager.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("BulletPointManager.BulletPoint", b =>
+            modelBuilder.Entity("BulletPointManager.Models.BulletPoint", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -30,11 +30,15 @@ namespace BulletPointManager.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("NormalizedStatement")
+                        .IsRequired()
+                        .HasColumnType("text");
+
                     b.Property<NpgsqlTsVector>("SearchVector")
                         .IsRequired()
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("tsvector")
-                        .HasComputedColumnSql("to_tsvector('english', coalesce(\"Statement\", '') || ' ')", true);
+                        .HasComputedColumnSql("to_tsvector('english', coalesce(\"NormalizedStatement\", '') || ' ')", true);
 
                     b.Property<string>("Statement")
                         .IsRequired()

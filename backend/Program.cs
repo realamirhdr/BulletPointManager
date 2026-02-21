@@ -1,4 +1,5 @@
 using BulletPointManager;
+using BulletPointManager.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

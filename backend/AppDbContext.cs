@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Security.Principal;
+using BulletPointManager.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace BulletPointManager
@@ -26,7 +27,7 @@ namespace BulletPointManager
                 // This automatically updates whenever Title or Content changes
                 entity.Property(a => a.SearchVector)
                     .HasComputedColumnSql(
-                        "to_tsvector('english', coalesce(\"Statement\", '') || ' ')",
+                        "to_tsvector('simple', coalesce(\"NormalizedStatement\", '') || ' ')",
                         stored: true);
             });
         }
